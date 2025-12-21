@@ -15,73 +15,58 @@ export default function Login() {
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
-    if (!email || !password) return;
-
     setLoading(true);
-    try {
-      const ok = await login(email, password);
-      setLoading(false);
+    const ok = await login(email, password);
+    setLoading(false);
 
-      if (ok) {
-        toast.success('Muvaffaqiyatli tizimga kirdingiz');
-        navigate('index ');
-      } else {
-        toast.error('Email yoki parol noto‘g‘ri');
-      }
-    } catch (error) {
-      setLoading(false);
-      toast.error('Server bilan bog‘lanishda xatolik yuz berdi');
-      console.error(error);
+    if (ok) {
+      toast.success('Muvaffaqiyatli tizimga kirdingiz');
+      navigate('/');
+    } else {
+      toast.error('Email yoki parol noto‘g‘ri');
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center ">
       <div
-        data-aos="fade-up"
-        className="bg-white shadow-lg rounded-3xl w-[400px] p-10"
+        data-aos="zoom-in"
+        className="bg-blue-600 p-8 rounded-2xl w-[580px] shadow-xl"
       >
-        <h2 className="text-3xl font-bold text-center mb-2 text-gray-800">
+        <h2 className="text-2xl font-bold text-white text-center mb-2">
           Xush kelibsiz
         </h2>
-        <p className="text-gray-500 text-center mb-8">
+        <p className="text-white text-center mb-6">
           Hisobingizga kirish uchun email va parolni kiriting
         </p>
 
-        {/* ===== EMAIL ===== */}
-        <div className="mb-6">
-          <label className="block mb-2 text-gray-700 font-medium">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={loading}
-            placeholder="Email kiriting"
-            className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none"
-          />
-        </div>
+        <label className=" text-white">Email</label>
+        <input
+          type="email"
+          className="w-full text-white p-3 mb-4 rounded bg-[#1b1b1b] border border-gray-700"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email kiriting"
+          disabled={loading}
+        />
 
-        {/* ===== PASSWORD ===== */}
-        <div className="mb-6">
-          <label className="block mb-2 text-gray-700 font-medium">Parol</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={loading}
-            placeholder="Parol kiriting"
-            className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none"
-          />
-        </div>
+        <label className=" text-white">Parol</label>
+        <input
+          type="password"
+          className="w-full p-3 mb-4 rounded bg-[#1b1b1b] border border-gray-700"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Parol kiriting"
+          disabled={loading}
+        />
 
-        {/* ===== LOGIN BUTTON ===== */}
         <button
           onClick={handleSubmit}
           disabled={loading || !email || !password}
-          className={`w-full py-3 rounded-xl font-semibold transition-colors ${
+          className={`w-full py-3 rounded-lg font-semibold ${
             loading
-              ? 'bg-gray-400 cursor-not-allowed text-gray-700'
-              : 'bg-blue-600 text-white hover:bg-blue-700'
+              ? 'bg-gray-500 cursor-not-allowed'
+              : 'bg-white text-black hover:bg-gray-200'
           }`}
         >
           {loading ? 'Yuklanmoqda...' : 'Kirish'}
