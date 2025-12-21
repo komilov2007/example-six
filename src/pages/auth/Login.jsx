@@ -43,7 +43,7 @@ export default function Login() {
         <label className=" text-white">Email</label>
         <input
           type="email"
-          className="w-full text-white p-3 mb-4 rounded bg-[#1b1b1b] border border-gray-700"
+          className="w-full text-white p-3 mb-4 rounded border border-gray-700"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email kiriting"
@@ -53,7 +53,7 @@ export default function Login() {
         <label className=" text-white">Parol</label>
         <input
           type="password"
-          className="w-full p-3 mb-4 rounded bg-[#1b1b1b] border border-gray-700"
+          className="w-full p-3 mb-4 rounded  border border-gray-700"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Parol kiriting"
