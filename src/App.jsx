@@ -1,11 +1,13 @@
-import { memo } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import Router from './router/Router';
+import { AuthProvider } from './context/AuthContext';
 
-const App = () => {
+export default function App() {
   return (
-    <div>
-      <h2>App207</h2>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Router />
+      </BrowserRouter>
+    </AuthProvider>
   );
-};
-
-export default memo(App);
+}
